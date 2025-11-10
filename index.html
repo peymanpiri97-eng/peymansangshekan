@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>صفحهٔ شخصی — نام شما</title>
+  <meta name="description" content="صفحهٔ شخصی | رزومه و پروژه‌ها" />
+
+  <!-- پایهٔ استایل (داخل head برای تک فایل بودن) -->
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#6ee7b7; --glass: rgba(255,255,255,0.04);
+      --text:#e6eef6;
+    }
+    [data-theme="light"]{
+      --bg:#f7fafc; --card:#ffffff; --muted:#506075; --accent:#0ea5a4; --glass: rgba(0,0,0,0.03);
+      --text:#0b1220;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg), #061022 80%);
+      color:var(--text); -webkit-font-smoothing:antialiased; line-height:1.5;
+      padding:24px;
+    }
+
+    .container{max-width:980px; margin:0 auto; padding:24px;}
+    header{
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+      margin-bottom:28px;
+    }
+    .brand{display:flex; gap:12px; align-items:center;}
+    .logo{
+      width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#4f46e5);
+      display:flex; align-items:center; justify-content:center; font-weight:700; color:rgba(0,0,0,0.8);
+      box-shadow:0 6px 18px rgba(2,6,23,0.6);
+    }
+    h1{margin:0; font-size:20px;}
+    p.lead{margin:0; color:var(--muted)}
+
+    nav a{color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:8px;}
+    nav a:hover{color:var(--text); background:var(--glass)}
+
+    .hero{
+      display:grid; grid-template-columns:1fr 320px; gap:20px; align-items:center;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px; padding:18px; box-shadow: 0 8px 30px rgba(2,6,23,0.55);
+      backdrop-filter: blur(6px);
+    }
+    .about{font-size:15px; color:var(--muted)}
+    .actions{display:flex; gap:10px; margin-top:14px}
+    .btn{
+      display:inline-block; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:600;
+      background:linear-gradient(90deg,var(--accent), #60a5fa); color:#021018;
+    }
+    .secondary{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+    .projects{display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin-top:18px}
+    .project{
+      padding:14px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .project:hover{ transform:translateY(-6px); box-shadow:0 12px 30px rgba(0,0,0,0.5) }
+
+    footer{margin-top:28px; color:var(--muted); text-align:center; font-size:14px;}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{ grid-template-columns: 1fr; }
+      nav{ display:none }
+    }
+
+    /* simple floating GitHub ribbon */
+    .gh-ribbon{
+      position:fixed; left:14px; top:14px; z-index:60;
+      background:linear-gradient(90deg,#0ea5a4,#06b6d4); color:#022; padding:8px 10px; border-radius:10px; font-weight:700;
+      text-decoration:none; box-shadow:0 6px 20px rgba(0,0,0,0.4)
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .stack{display:flex; gap:8px; flex-wrap:wrap}
+    .chip{background:var(--glass); padding:6px 8px; border-radius:999px; font-size:13px; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- لینک گیت‌هاب (ویرایش کن) -->
+  <a class="gh-ribbon" href="https://github.com/USERNAME" target="_blank" rel="noopener">GitHub • @USERNAME</a>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">پ</div>
+        <div>
+          <h1>نام شما — طراح و برنامه‌نویس</h1>
+          <p class="lead">اینجا پروژه‌ها، رزومه و راه‌های تماس با من قرار می‌گیرد.</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">درباره</a>
+        <a href="#projects">پروژه‌ها</a>
+        <a href="#contact">تماس</a>
+        <button id="themeToggle" class="btn secondary" style="padding:8px 10px;">حالت روشن</button>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h2>سلام! من نام شما هستم 👋</h2>
+        <p class="about">من یک توسعه‌دهنده و آهنگرِ وب (یا شغلت رو بنویس) هستم. اینجا چندتا از پروژه‌هایم را آورده‌ام. می‌توانی سورس کدها را در گیت‌هاب من ببینی یا با من تماس بگیری.</p>
+
+        <div class="actions">
+          <a class="btn" href="#projects">دیدن پروژه‌ها</a>
+          <a class="btn secondary" href="resume.pdf" target="_blank" rel="noopener">دانلود رزومه</a>
+        </div>
+
+        <div style="margin-top:16px" class="muted">
+          مهارت‌ها:
+          <div class="stack" style="margin-top:8px">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Node.js</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <strong>مکان</strong>
+          <div class="muted">شهر، کشور</div>
+        </div>
+        <div>
+          <strong>ایمیل</strong>
+          <div><a href="mailto:you@example.com" style="color:var(--accent); text-decoration:none">you@example.com</a></div>
+        </div>
+        <div>
+          <strong>شبکه‌ها</strong>
+          <div class="stack" style="margin-top:8px">
+            <a class="chip" href="#" target="_blank">LinkedIn</a>
+            <a class="chip" href="#" target="_blank">Twitter</a>
+            <a class="chip" href="#" target="_blank">Instagram</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="projects" style="margin-top:22px">
+      <h3>پروژه‌ها</h3>
+      <div class="projects">
+        <article class="project">
+          <h4>پروژه اول</h4>
+          <p class="muted">توضیح کوتاه دربارهٔ پروژه — تکنولوژی‌ها: HTML, CSS, JS</p>
+          <div style="margin-top:10px" class="stack">
+            <a class="btn" href="#" target="_blank">سورس</a>
+            <a class="btn secondary" href="#" target="_blank">دمو</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <h4>پروژه دوم</h4>
+          <p class="muted">توضیح کوتاه دربارهٔ پروژه — اپ یا وب</p>
+          <div style="margin-top:10px" class="stack">
+            <a class="btn" href="#" target="_blank">سورس</a>
+            <a class="btn secondary" href="#" target="_blank">جزئیات</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <h4>پروژه سوم</h4>
+          <p class="muted">توضیح کوتاه — اگر می‌خواهی این را ویرایش کن</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:26px">
+      <h3>دربارهٔ من</h3>
+      <div class="card">
+        <p class="about">اینجا می‌تونی یک معرفی مفصل‌تر بنویسی: تحصیلات، تجربه، علاقه‌مندی‌ها و آرزوها. اگر می‌خواهی من کمک کنم این متن رو حرفه‌ای‌تر بنویسم، بگو تا برایت تنظیم کنم.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px">
+      <h3>تماس</h3>
+      <div class="card">
+        <form id="contactForm" onsubmit="event.preventDefault(); sendMessage();">
+          <div style="display:flex; gap:10px; flex-direction:column">
+            <input id="name" placeholder="نام" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)">
+            <input id="email" placeholder="ایمیل" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)">
+            <textarea id="message" placeholder="پیام..." rows="4" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)"></textarea>
+            <button type="submit" class="btn">ارسال پیام</button>
+          </div>
+        </form>
+        <div id="formResult" class="muted" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> نام شما — ساخته شده با ❤️ — <span class="muted">قابل استفاده در GitHub Pages</span>
+    </footer>
+  </div>
+
+  <!-- جاواسکریپت کوچک -->
+  <script>
+    // مقداردهی سال و تم
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ذخیره تم در localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('pref-theme') || 'dark';
+    root.setAttribute('data-theme', saved === 'light' ? 'light' : '');
+    themeToggle.textContent = saved === 'light' ? 'حالت تاریک' : 'حالت روشن';
+
+    themeToggle.addEventListener('click', () => {
+      const cur = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', cur === 'light' ? 'light' : '');
+      localStorage.setItem('pref-theme', cur);
+      themeToggle.textContent = cur === 'light' ? 'حالت تاریک' : 'حالت روشن';
+    });
+
+    // فرم تماس ساده (در GitHub Pages بدون سرور کار نمی‌کنه؛ راهنمای زیر را ببین)
+    function sendMessage(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const out = document.getElementById('formResult');
+
+      if(!name || !email || !message){
+        out.textContent = 'لطفاً همهٔ فیلدها را پر کنید.';
+        return;
+      }
+
+      // برای پیاده‌سازی واقعی: از فرم‌گیرنده‌هایی مثل Formspree، Netlify Forms، یا یک API استفاده کن.
+      out.textContent = 'پیام آمادهٔ ارسال است — برای ارسال واقعی، به تنظیمات فرم مراجعه کن.';
+      out.style.color = 'var(--muted)';
+    }
+  </script>
+</body>
+</html>
